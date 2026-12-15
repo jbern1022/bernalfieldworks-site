@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import StageBadge from '../../components/StageBadge.astro';
+import { visibleProjects, type Project } from '../../data/projects';
+
+export function getStaticPaths() {
+  return visibleProjects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+interface Props { project: Project }
+const { project } = Astro.props;
+---
+<Base title={project.name} description={project.purpose}>
+  <article class="section">
+    <div class="container prose">
+      <p class="meta"><a href="/projects/">← All projects</a></p>
+      <div class="head">
+        <StageBadge stage={project.stage} />
+        <span class="meta">{project.lane} · Verified <time datetime={project.verified}>{project.verified}</time></span>
+      </div>
+      <h1>{project.name}</h1>
+      <p class="lede">{project.purpose}</p>
+      {project.image && (
+        <figure class="shot">
+          <img src={project.image.src} alt={project.image.alt} width="960" height="600" />
+          <figcaption class="meta">Screenshot taken <time datetime={project.verified}>{project.verified}</time>.</figcaption>
+        </figure>
+      )}
+      {project.needsReview && <p class="notice"><strong>Preview only.</strong> Name and stage are awaiting the founder's confirmation. This page is hidden in production until then.</p>}
+
+      <h2>Who it is for</h2>
+      <p>{project.beneficiaries}</p>
+
+      <h2>How it works</h2>
+      <ul>{project.method.map((m) => <li>{m}</li>)}</ul>
+
+      <h2>Limitations</h2>
+      <ul>{project.limitations.map((m) => <li>{m}</li>)}</ul>
+
+      <h2>Evidence</h2>
+      {project.evidence.length === 0
+        ? <p class="muted">No public evidence is published for this project yet.</p>
+        : <ul>{project.evidence.map((e) => <li>{e.href ? <a href={e.href}>{e.label}</a> : <strong>{e.label}</strong>}: {e.note}</li>)}</ul>}
+
+      {project.link
+        ? <p><a class="btn btn--primary" href={project.link.href} rel="noopener">{project.link.label} ↗</a></p>
+        : <p class="meta">A public link will be added once it is verified and safe to share.</p>}
+    </div>
+  </article>
+</Base>
+<style>
+  .head { display: flex; gap: var(--s3); align-items: center; flex-wrap: wrap; margin-bottom: var(--s3); }
+  .shot { margin: var(--s5) 0; }
+  .shot img { width: 100%; border: 1px solid var(--border); border-radius: var(--r2); display: block; }
+  .shot figcaption { margin-top: var(--s2); }
+  .lede { font-size: 1.125rem; color: var(--muted); }
+  h2 { font-size: 1.5rem; margin-top: var(--s6); }
+</style>

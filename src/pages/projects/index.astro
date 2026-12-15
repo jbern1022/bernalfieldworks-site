@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { visibleProjects, stages } from '../../data/projects';
+const present = stages.filter((s) => visibleProjects.some((p) => p.stage === s));
+---
+<Base title="Projects" description="All Bernal Field Works projects, from in-development products to research-stage concepts, with an honest maturity stage for each.">
+  <section class="section">
+    <div class="container">
+      <h1>Projects</h1>
+      <p class="prose muted">Every project is listed at its real stage. Stages are checked on the date shown on each card; nothing here is presented as more finished than it is.</p>
+
+      <div class="filter" role="group" aria-label="Filter projects by stage" hidden>
+        <button class="btn btn--secondary" type="button" data-filter="all" aria-pressed="true">All</button>
+        {present.map((s) => <button class="btn btn--secondary" type="button" data-filter={s} aria-pressed="false">{s}</button>)}
+      </div>
+      <p class="visually-hidden" aria-live="polite" id="filter-status"></p>
+
+      <div class="tiles" id="project-list">
+        {visibleProjects.map((p) => <ProjectCard project={p} headingLevel="h2" />)}
+      </div>
+
+      <h2 class="stages-heading">What the stages mean</h2>
+      <dl class="facts prose">
+        <dt>In development</dt><dd>Being built, with working parts; not yet a finished public release.</dd>
+        <dt>Experimental</dt><dd>Running as a research experiment; results may change and are not guaranteed.</dd>
+        <dt>Closed beta</dt><dd>Used by a small invited group. Not open for sign-ups.</dd>
+        <dt>Research</dt><dd>Studying the problem and options. No product exists.</dd>
+        <dt>Discovery</dt><dd>Early problem framing. No production system exists.</dd>
+      </dl>
+    </div>
+  </section>
+</Base>
+<script>
+  const group = document.querySelector<HTMLElement>('.filter');
+  const cards = [...document.querySelectorAll<HTMLElement>('#project-list .project-card')];
+  const status = document.getElementById('filter-status');
+  if (group) {
+    group.hidden = false;
+    group.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-filter]');
+      if (!btn) return;
+      const f = btn.dataset.filter;
+      for (const b of group.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b === btn));
+      let shown = 0;
+      for (const c of cards) { const on = f === 'all' || c.dataset.stage === f; c.hidden = !on; if (on) shown++; }
+      if (status) status.textContent = `Showing ${shown} ${shown === 1 ? 'project' : 'projects'}${f === 'all' ? '' : ` at stage ${f}`}.`;
+    });
+  }
+</script>
+<style>
+  .filter { display: flex; flex-wrap: wrap; gap: var(--s2); margin: var(--s5) 0; }
+  .stages-heading { margin-top: var(--s7); }
+</style>

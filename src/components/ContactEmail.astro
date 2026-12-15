@@ -1,0 +1,18 @@
+---
+// Email is assembled in the browser to cut down on scraper spam.
+// Without JavaScript the reader still sees a readable form of the address.
+import { site } from '../data/site';
+const { user, domain } = site.contactEmail;
+---
+<span class="contact-email" data-u={user} data-d={domain}>
+  <span class="contact-email__fallback">{user} [at] {domain.replace('.', ' [dot] ')}</span>
+</span>
+<script>
+  for (const el of document.querySelectorAll<HTMLElement>('.contact-email')) {
+    const addr = `${el.dataset.u}@${el.dataset.d}`;
+    const a = document.createElement('a');
+    a.href = `mailto:${addr}`;
+    a.textContent = addr;
+    el.replaceChildren(a);
+  }
+</script>

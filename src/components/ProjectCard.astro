@@ -1,0 +1,50 @@
+---
+import StageBadge from './StageBadge.astro';
+import TileMedia from './TileMedia.astro';
+import type { Project } from '../data/projects';
+interface Props { project: Project; headingLevel?: 'h2' | 'h3'; eager?: boolean }
+const { project, headingLevel = 'h3', eager = false } = Astro.props;
+const H = headingLevel;
+const current = project.stage === 'In development' || project.stage === 'Experimental' || project.stage === 'Closed beta';
+---
+<article class:list={['tile', 'project-card', { 'tile--current': current }]} data-stage={project.stage}>
+  <TileMedia project={project} eager={eager} />
+  <div class="tile__body">
+    <div class="tile__top">
+      <StageBadge stage={project.stage} />
+      <span class="meta">{project.lane}</span>
+    </div>
+    <H class="tile__title"><a href={`/projects/${project.slug}/`}>{project.name}</a></H>
+    <p>{project.purpose}</p>
+    {project.needsReview && <p class="meta"><strong>Preview only:</strong> name and stage awaiting confirmation; hidden in production.</p>}
+    <ul class="tile__tags" aria-label="Tags">
+      {project.tags.map((t) => <li>{t}</li>)}
+    </ul>
+    <div class="tile__footer">
+      <span class="meta">Verified <time datetime={project.verified}>{project.verified}</time></span>
+      <span class="tile__actions">
+        <a class="tile__btn" href={`/projects/${project.slug}/`}>Details<span class="visually-hidden"> about {project.name}</span> →</a>
+        {project.link && <a class="tile__btn" href={project.link.href} rel="noopener">Live<span class="visually-hidden"> {project.name} (opens external site)</span> ↗</a>}
+      </span>
+    </div>
+  </div>
+</article>
+<style>
+  .tile { background: var(--surface); display: flex; flex-direction: column; position: relative; }
+  .tile[hidden] { display: none; }
+  .tile--current::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--action); z-index: 2; }
+  .tile__body { padding: var(--s5); display: flex; flex-direction: column; gap: var(--s3); flex: 1; }
+  .tile__body p { margin: 0; }
+  .tile__top { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); flex-wrap: wrap; }
+  .tile__title { margin: 0; font-size: var(--fs-card); }
+  .tile__title a { color: var(--text); text-decoration: none; }
+  .tile__title a:hover { text-decoration: underline; }
+  .tile__tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--s2);
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .tile__tags li + li::before { content: '·'; margin-right: var(--s2); color: var(--outline); }
+  .tile__footer { margin-top: auto; padding-top: var(--s3); display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; justify-content: space-between; }
+  .tile__actions { display: inline-flex; gap: var(--s2); }
+  .tile__btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s4); border: 1px solid var(--border);
+    border-radius: var(--r1); font-weight: 600; text-decoration: none; }
+  .tile__btn:hover { border-color: var(--action); background: color-mix(in srgb, var(--action) 8%, transparent); }
+</style>

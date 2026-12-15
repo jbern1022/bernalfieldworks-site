@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="About" description="About Bernal Field Works and its founder, Joseph Bernal.">
+  <section class="section">
+    <div class="container prose">
+      <h1>About</h1>
+      <p>Bernal Field Works is an independent venture founded by Joseph Bernal. It brings together technical delivery, systems analysis, applied research and public-interest technology.</p>
+      <p>Our work emphasizes useful outcomes, transparent methods and responsible stewardship of data.</p>
+      <p>Sunshine Ledger is intended to develop under separate nonprofit governance.</p>
+      <h2>Founder</h2>
+      <p>Joseph Bernal is a technical program manager and business systems analyst with 13 years of experience delivering technology across large organizations. His personal portfolio is at <a href={site.founderSite}>josephbernal.com</a>.</p>
+    </div>
+  </section>
+</Base>
+<style> h2 { font-size: 1.5rem; margin-top: var(--s6); } </style>

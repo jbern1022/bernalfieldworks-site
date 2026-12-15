@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import { services } from '../data/services';
+---
+<Base title="Services" description="Technical program management and business systems consulting, starting with bounded discovery assessments.">
+  <section class="section">
+    <div class="container">
+      <h1>Services</h1>
+      <div class="prose">
+        <p>Two consulting lanes for organizations: technical program delivery, and business systems and workflow improvement. Every engagement starts with a fixed-scope discovery assessment that defines scope, exclusions, timeline, acceptance criteria and change control. Any delivery work afterward is a separate, optional contract.</p>
+        <p class="notice"><strong>Not yet accepting engagements.</strong> Services are being prepared and will open once business formation, terms and capacity are in place. No rates are published.</p>
+      </div>
+      <div class="grid grid--2 services">
+        {services.map((s) => <ServiceCard service={s} />)}
+      </div>
+      <h2 class="next">Want to hear when engagements open?</h2>
+      <p class="prose">Use the <a href="/contact/">contact page</a>. Please don't send confidential or personal information.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .services { margin-top: var(--s6); }
+  .next { margin-top: var(--s7); font-size: 1.5rem; }
+</style>

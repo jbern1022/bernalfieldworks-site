@@ -1,0 +1,23 @@
+---
+import type { Service } from '../data/services';
+interface Props { service: Service }
+const { service } = Astro.props;
+---
+<article class="card">
+  <h2 class="service__title">{service.name}</h2>
+  <p><strong>The problem.</strong> {service.problem}</p>
+  <p><strong>Scope.</strong> {service.scope}</p>
+  <div>
+    <p><strong>Deliverables</strong></p>
+    <ul>{service.deliverables.map((d) => <li>{d}</li>)}</ul>
+  </div>
+  <div>
+    <p><strong>Not included</strong></p>
+    <ul>{service.exclusions.map((d) => <li>{d}</li>)}</ul>
+  </div>
+</article>
+<style>
+  .service__title { font-size: var(--fs-card); margin: 0; }
+  ul { margin: 0; padding-left: 1.25rem; }
+  li { margin-bottom: var(--s1); }
+</style>

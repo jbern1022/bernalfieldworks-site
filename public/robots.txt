@@ -1,0 +1,3 @@
+# Private preview: keep all crawlers out until the launch review approves publication.
+User-agent: *
+Disallow: /

@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { site } from '../data/site';
+import { projects } from '../data/projects';
+const featured = projects.filter((p) => p.featured);
+---
+<Base>
+  <section class="hero section">
+    <div class="container">
+      <h1>{site.mission}</h1>
+      <p class="hero__lede prose">Bernal Field Works develops technology that makes fragmented information easier to use, complex processes easier to navigate, and consequential decisions more accountable to evidence.</p>
+      <div class="grid grid--2 hero__paths">
+        <div class="card path">
+          <p class="eyebrow">For organizations</p>
+          <h2 class="path__title">Technical program management and business systems consulting</h2>
+          <p>From delivery diagnostics to integration discovery and workflow improvement. We begin with bounded assessments, defined deliverables and measurable acceptance criteria. Engagements are being prepared subject to business readiness.</p>
+          <div class="card__footer"><a class="btn btn--primary" href="/services/">Explore services</a></div>
+        </div>
+        <div class="card path">
+          <p class="eyebrow">For communities</p>
+          <h2 class="path__title">Public-interest tools and applied research</h2>
+          <p>Tools that help people understand systems, find reliable information and participate in decisions affecting them.</p>
+          <div class="card__footer"><a class="btn btn--primary" href="/projects/">Explore projects</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="work-heading">
+    <div class="container">
+      <h2 id="work-heading">Selected work</h2>
+      <div class="tiles">
+        {featured.map((p, i) => <ProjectCard project={p} eager={i === 0} />)}
+      </div>
+      <p class="section__more"><a href="/projects/">See the full project catalog, including research-stage work →</a></p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="how-heading">
+    <div class="container">
+      <h2 id="how-heading">How we work</h2>
+      <div class="grid grid--3">
+        <div class="card"><h3>Evidence you can inspect</h3><p>Claims link to their sources. Assumptions and limitations are written down, not implied.</p></div>
+        <div class="card"><h3>Corrections on the record</h3><p>Meaningful corrections are preserved with dates. We document what failed and what we learned.</p></div>
+        <div class="card"><h3>Privacy and security by design</h3><p>Collect as little as possible, protect what we hold, and say plainly what we do with it.</p></div>
+      </div>
+      <p class="muted prose how__note">Each project has its own methods and release gates. Sunshine Ledger does not assign partisan or composite scores to officials.</p>
+      <div class="notice prose">
+        <p><strong>{site.statusLine}</strong></p>
+        <p class="meta">Follow dated progress on the <a href="/updates/">updates page</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .hero { padding-bottom: var(--s6); }
+  .hero__lede { font-size: 1.125rem; color: var(--muted); margin-bottom: var(--s6); }
+  .path__title { font-size: var(--fs-card); margin: 0; }
+  .section__more { margin-top: var(--s5); font-weight: 600; }
+  .how__note { margin-top: var(--s5); }
+  .notice p:last-child { margin: 0; }
+</style>

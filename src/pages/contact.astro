@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactEmail from '../components/ContactEmail.astro';
+import { site } from '../data/site';
+---
+<Base title="Contact" description="How to reach Bernal Field Works.">
+  <section class="section">
+    <div class="container prose">
+      <h1>Contact</h1>
+      <p>For questions about projects, research or future consulting, email:</p>
+      <p class="email"><ContactEmail /></p>
+      {!site.contactVerified && <p class="meta">Preview note: this mailbox will be published only after delivery is tested both ways.</p>}
+      <h2>Before you write</h2>
+      <ul>
+        <li>Please don't send confidential, personal or sensitive information by email.</li>
+        <li>No binding engagements can be agreed until formation, terms, scope and capacity are ready.</li>
+        <li>To report an error in one of our projects, include a link to the page and the source you believe is correct.</li>
+        <li>To report an accessibility barrier, describe the page and what got in the way.</li>
+      </ul>
+      <p>See how correspondence is handled in the <a href="/privacy/">privacy notice</a>.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .email { font-size: 1.25rem; font-weight: 600; }
+  h2 { font-size: 1.5rem; margin-top: var(--s6); }
+</style>
