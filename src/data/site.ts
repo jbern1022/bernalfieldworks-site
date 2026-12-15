@@ -5,10 +5,10 @@ export const site = {
   statusLine: 'Independent venture founded by Joseph Bernal.',
   // Publish the address only after an inbound and outbound delivery test (launch gate).
   contactEmail: { user: 'hello', domain: 'bernalfieldworks.com' },
-  contactVerified: false,
+  contactVerified: true,
   founderSite: 'https://josephbernal.com',
-  // Private preview: keep crawlers out until the launch review approves publication.
-  preview: true,
+  // Public site. Set to true to bring back the preview banner and noindex.
+  preview: false,
   year: 2026,
 };
 
