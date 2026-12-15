@@ -118,7 +118,6 @@ export const projects: Project[] = [
       'Will not provide individualized legal advice.',
     ],
     evidence: [],
-    needsReview: true,
   },
   {
     slug: 'tenant-ledger',
@@ -146,7 +145,6 @@ export const projects: Project[] = [
     method: ['Generalizes patterns proven in Sunshine Ledger only after they work there.'],
     limitations: ['Discovery stage. No production system exists.'],
     evidence: [],
-    needsReview: true,
   },
 ];
 

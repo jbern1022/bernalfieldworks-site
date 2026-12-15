@@ -21,4 +21,11 @@ export const services: Service[] = [
     deliverables: ['Current-state process map', 'Integration and data inventory', 'Requirements and automation options with trade-offs', 'Implementation proposal'],
     exclusions: ['Building the integration (contracted separately, if at all)', 'Access to production systems or personal data beyond what the assessment needs'],
   },
+  {
+    name: 'Stalled program recovery',
+    problem: 'An important initiative has stalled for months or years, ownership is unclear, and each restart attempt loses momentum.',
+    scope: 'A fixed-scope recovery engagement for one program: find the real blockers, reset the plan and get it moving again.',
+    deliverables: ['Diagnosis of technical, organizational and vendor blockers', 'Reset plan with scope, owners, milestones and decision points', 'Delivery guardrails such as release, testing and security checks', 'Hand-off plan so the team can sustain momentum'],
+    exclusions: ['Open-ended interim program management (contracted separately, if at all)', 'Guaranteed outcomes for decisions outside the engagement'],
+  },
 ];
