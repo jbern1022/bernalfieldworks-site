@@ -1,17 +1,58 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
+
+// Structured data so search engines connect the company and its founder's site.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.name,
+  url: 'https://bernalfieldworks.com/',
+  description: 'Independent technology venture based in Miami, Florida.',
+  address: { '@type': 'PostalAddress', addressLocality: 'Miami', addressRegion: 'FL', addressCountry: 'US' },
+  founder: {
+    '@type': 'Person',
+    name: 'Joseph Bernal',
+    jobTitle: 'Technical Program Manager',
+    url: site.founderSite,
+    sameAs: [site.founderSite],
+  },
+};
 ---
-<Base title="About" description="About Bernal Field Works and its founder, Joseph Bernal.">
+<Base title="About" description="About Bernal Field Works, an independent technology venture in Miami, and its founder, Joseph Bernal.">
+  <script type="application/ld+json" is:inline slot="head" set:html={JSON.stringify(jsonLd)} />
   <section class="section">
     <div class="container prose">
       <h1>About</h1>
-      <p>Bernal Field Works is an independent venture founded by Joseph Bernal. It brings together technical delivery, systems analysis, applied research and public-interest technology.</p>
-      <p>Our work emphasizes useful outcomes, transparent methods and responsible stewardship of data.</p>
-      <p>Sunshine Ledger is intended to develop under separate nonprofit governance.</p>
+      <p>Bernal Field Works is an independent technology venture based in Miami, founded by Joseph Bernal. It brings together technical delivery, systems analysis, applied research and public-interest technology.</p>
+
+      <h2>Why it exists</h2>
+      <p>After 13 years delivering technology inside large organizations, Joseph started Bernal Field Works to do the same work in the open: build systems that are useful, show how they work, and be honest about what they don't do yet.</p>
+      <p>That's why every project on this site carries a stage label, a verified date and its known limitations.</p>
+
+      <h2>What we bring</h2>
+      <ul class="bring">
+        <li><strong>Delivery across organizations.</strong> Planning and running programs that span teams, business units and vendors, with honest status reporting from start to finish.</li>
+        <li><strong>Technical depth.</strong> Hands-on experience in data analytics, cloud administration, software development and architecture, so plans hold up against how systems actually behave.</li>
+        <li><strong>People-first leadership.</strong> Clear communication, realistic commitments and a sustainable pace for the people doing the work.</li>
+      </ul>
+
+      <h2>How we work</h2>
+      <p>Show the evidence, label maturity honestly, protect people's data, and keep corrections on the record. The full working rules are on the <a href="/approach/">Approach</a> page, and what we disclose about funding and relationships is on the <a href="/transparency/">Transparency</a> page.</p>
+
       <h2>Founder</h2>
-      <p>Joseph Bernal is a technical program manager and business systems analyst with 13 years of experience delivering technology across large organizations. His personal portfolio is at <a href={site.founderSite}>josephbernal.com</a>.</p>
+      <p>Joseph Bernal is a technical program manager based in Miami with 13 years of experience delivering technology programs for large, multi-brand enterprises. His work has spanned data analytics, cloud administration, software development and solution architecture, and he has led the IT side of complex initiatives that cross many teams.</p>
+      <p>He still builds hands-on. Several of the projects on this site run on a private cloud lab he designed and operates himself.</p>
+      <p>Outside of delivery work he writes and practices documentary photography, and a background in politics and international relations shapes the civic projects. More about his career, writing and photography is at <a href={site.founderSite}>josephbernal.com</a>.</p>
+
+      <h2>At a glance</h2>
+      <dl class="facts">
+        <dt>Based in</dt><dd>Miami, Florida</dd>
+        <dt>Founded by</dt><dd>Joseph Bernal</dd>
+        <dt>Sunshine Ledger</dt><dd>Intended to develop under separate nonprofit governance.</dd>
+        <dt>Contact</dt><dd><a href="/contact/">Contact page</a></dd>
+      </dl>
     </div>
   </section>
 </Base>
-<style> h2 { font-size: 1.5rem; margin-top: var(--s6); } </style>
+<style> h2 { font-size: 1.5rem; margin-top: var(--s6); } .bring li { margin-bottom: var(--s3); } </style>
