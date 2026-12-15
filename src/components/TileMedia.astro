@@ -2,6 +2,7 @@
 // Image header for a project tile. Real dated screenshot when we have one;
 // otherwise a quiet illustrated fallback (never an empty box).
 import type { Project } from '../data/projects';
+import PajaritoArt from './PajaritoArt.astro';
 interface Props { project: Project; eager?: boolean }
 const { project, eager = false } = Astro.props;
 const initials = project.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
@@ -10,6 +11,8 @@ const initials = project.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2)
   {project.image ? (
     <img src={project.image.src} alt={project.image.alt} width="960" height="600"
       loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  ) : project.art === 'pajarito' ? (
+    <div class="tile-media__fallback" aria-hidden="true"><PajaritoArt idSuffix={`tile-${project.slug}`} /></div>
   ) : (
     <div class="tile-media__fallback" aria-hidden="true">
       <svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice">

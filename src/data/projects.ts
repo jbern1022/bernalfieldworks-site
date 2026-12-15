@@ -16,6 +16,7 @@ export interface Project {
   evidence: { label: string; href?: string; note: string }[];
   link?: { href: string; label: string };   // only public, safe links, checked on `verified`
   image?: { src: string; alt: string };      // screenshot dated the same day as `verified`
+  art?: 'pajarito';                          // original illustration instead of a screenshot (no real data)
   tags: string[];
   featured?: boolean;
   needsReview?: boolean;     // true = name/stage not yet confirmed by Joe; hidden in production
@@ -87,6 +88,7 @@ export const projects: Project[] = [
     lane: 'Consumer',
     featured: true,
     purpose: 'Explores private family gift coordination that keeps surprises surprising.',
+    art: 'pajarito',
     tags: ['Privacy', 'Family', 'Invite only'],
     verified: '2026-12-14',
     beneficiaries: 'Families and small groups coordinating gifts without spoiling the surprise.',

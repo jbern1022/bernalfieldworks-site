@@ -8,6 +8,7 @@ export function getStaticPaths() {
 }
 interface Props { project: Project }
 const { project } = Astro.props;
+import PajaritoArt from '../../components/PajaritoArt.astro';
 ---
 <Base title={project.name} description={project.purpose}>
   <article class="section">
@@ -23,6 +24,12 @@ const { project } = Astro.props;
         <figure class="shot">
           <img src={project.image.src} alt={project.image.alt} width="960" height="600" />
           <figcaption class="meta">Screenshot taken <time datetime={project.verified}>{project.verified}</time>.</figcaption>
+        </figure>
+      )}
+      {!project.image && project.art === 'pajarito' && (
+        <figure class="shot art">
+          <div class="art__box"><PajaritoArt idSuffix="detail" /></div>
+          <figcaption class="meta">Illustration. Pajarito is a closed family beta, so no real screens or beta data are shown.</figcaption>
         </figure>
       )}
       {project.needsReview && <p class="notice"><strong>Preview only.</strong> Name and stage are awaiting the founder's confirmation. This page is hidden in production until then.</p>}
@@ -54,4 +61,6 @@ const { project } = Astro.props;
   .shot figcaption { margin-top: var(--s2); }
   .lede { font-size: 1.125rem; color: var(--muted); }
   h2 { font-size: 1.5rem; margin-top: var(--s6); }
+  .art__box { aspect-ratio: 16 / 10; color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, var(--surface)); border: 1px solid var(--border); border-radius: var(--r2); overflow: hidden; }
+  .art__box svg { width: 100%; height: 100%; display: block; }
 </style>
