@@ -8,10 +8,10 @@ import { services } from '../data/services';
     <div class="container">
       <h1>Services</h1>
       <div class="prose">
-        <p>Two consulting lanes for organizations: technical program delivery, and business systems and workflow improvement. Every engagement starts with a fixed-scope discovery assessment that defines scope, exclusions, timeline, acceptance criteria and change control. Any delivery work afterward is a separate, optional contract.</p>
+        <p>Consulting for organizations in two lanes: technical program delivery, and business systems and workflow improvement. Every engagement starts with a clearly scoped first phase that sets the timeline, acceptance criteria and how changes are handled. From there, the work can continue into ongoing program management or implementation support.</p>
         <p class="notice"><strong>Not yet accepting engagements.</strong> Services are being prepared and will open once business formation, terms and capacity are in place. No rates are published.</p>
       </div>
-      <div class="grid grid--2 services">
+      <div class="grid grid--3 services">
         {services.map((s) => <ServiceCard service={s} />)}
       </div>
       <h2 class="next">Want to hear when engagements open?</h2>

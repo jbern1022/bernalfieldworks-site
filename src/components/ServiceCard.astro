@@ -11,10 +11,6 @@ const { service } = Astro.props;
     <p><strong>Deliverables</strong></p>
     <ul>{service.deliverables.map((d) => <li>{d}</li>)}</ul>
   </div>
-  <div>
-    <p><strong>Not included</strong></p>
-    <ul>{service.exclusions.map((d) => <li>{d}</li>)}</ul>
-  </div>
 </article>
 <style>
   .service__title { font-size: var(--fs-card); margin: 0; }
