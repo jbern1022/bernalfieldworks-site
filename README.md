@@ -33,3 +33,7 @@ Git: `git revert <bad commit>` and push; never force-push main.
 4. Verify Transparency funding disclosure and Privacy notice against real practices
 5. DNS cutover per the Notion checklist (mail records DNS-only, SES verified) — separately approved
 6. Status line stays "Independent venture founded by Joseph Bernal." until the LLC is effective and the wording is approved
+
+## License
+
+Copyright © Joseph Bernal. All rights reserved. The site code, copy, logo and images are not licensed for reuse.
