@@ -7,7 +7,7 @@ export interface Service {
   lead: boolean;
 }
 
-// Six service lines (catalog approved 2026-12-19). 2026-12-30: projects lead, and IT is offered as a setup project.
+// Six service lines (catalog approved 2026-12-19). 2026-12-30: delivery and recovery lead; IT is offered as a setup project.
 export const services: Service[] = [
   {
     name: 'Project & Program Delivery',
@@ -31,7 +31,7 @@ export const services: Service[] = [
     help: 'We set up IT as a project with an end date: accounts and devices, a simple way to ask for help, written procedures, a budget, and training for the people who will run it.',
     outcomes: ['A clear list of what you have and who looks after it', 'Procedures and a support process your team can use', 'A supervised handover to your own people'],
     startWith: 'A short IT assessment',
-    lead: true,
+    lead: false,
   },
   {
     name: 'Business Systems & Integration',

@@ -14,11 +14,11 @@ const more = services.filter((s) => !s.lead);
         <p class="notice"><strong>Not yet accepting engagements.</strong> Services will open once contracts, insurance and capacity are in place. You are welcome to ask questions now.</p>
       </div>
       <h2 class="next">Our main services</h2>
-      <div class="grid grid--3 services">
+      <div class="grid grid--2 services">
         {lead.map((s) => <ServiceCard service={s} />)}
       </div>
       <h2 class="next">Also available</h2>
-      <div class="grid grid--3 services">
+      <div class="grid grid--2 services">
         {more.map((s) => <ServiceCard service={s} />)}
       </div>
       <h2 class="next">Ways to work together</h2>
