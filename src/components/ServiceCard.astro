@@ -4,13 +4,14 @@ interface Props { service: Service }
 const { service } = Astro.props;
 ---
 <article class="card">
-  <h2 class="service__title">{service.name}</h2>
+  <h3 class="service__title">{service.name}</h3>
   <p><strong>The problem.</strong> {service.problem}</p>
-  <p><strong>Scope.</strong> {service.scope}</p>
+  <p><strong>How we help.</strong> {service.help}</p>
   <div>
-    <p><strong>Deliverables</strong></p>
-    <ul>{service.deliverables.map((d) => <li>{d}</li>)}</ul>
+    <p><strong>What you get</strong></p>
+    <ul>{service.outcomes.map((d) => <li>{d}</li>)}</ul>
   </div>
+  <p><strong>A good first step.</strong> {service.startWith}.</p>
 </article>
 <style>
   .service__title { font-size: var(--fs-card); margin: 0; }

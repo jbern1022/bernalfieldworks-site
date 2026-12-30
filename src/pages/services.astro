@@ -1,25 +1,44 @@
 ---
 import Base from '../layouts/Base.astro';
 import ServiceCard from '../components/ServiceCard.astro';
-import { services } from '../data/services';
+import { services, engagementModels } from '../data/services';
+const lead = services.filter((s) => s.lead);
+const more = services.filter((s) => !s.lead);
 ---
-<Base title="Services" description="Technical program management and business systems consulting, starting with bounded discovery assessments.">
+<Base title="Services" description="Plain-language technology help: IT operations, project delivery and recovery, connected systems, software and advice. Inquire for pricing.">
   <section class="section">
     <div class="container">
       <h1>Services</h1>
       <div class="prose">
-        <p>Consulting for organizations in two lanes: technical program delivery, and business systems and workflow improvement. Every engagement starts with a clearly scoped first phase that sets the timeline, acceptance criteria and how changes are handled. From there, the work can continue into ongoing program management or implementation support.</p>
-        <p class="notice"><strong>Not yet accepting engagements.</strong> Services are being prepared and will open once business formation, terms and capacity are in place. No rates are published.</p>
+        <p>Technology should make your work easier. We help organizations run it, fix what is stuck and improve how systems work together, then make sure your own people can take it from there.</p>
+        <p class="notice"><strong>Not yet accepting engagements.</strong> Services will open once contracts, insurance and capacity are in place. You are welcome to ask questions now.</p>
       </div>
+      <h2 class="next">Our main services</h2>
       <div class="grid grid--3 services">
-        {services.map((s) => <ServiceCard service={s} />)}
+        {lead.map((s) => <ServiceCard service={s} />)}
       </div>
-      <h2 class="next">Want to hear when engagements open?</h2>
-      <p class="prose">Use the <a href="/contact/">contact page</a>. Please don't send confidential or personal information.</p>
+      <h2 class="next">Also available</h2>
+      <div class="grid grid--3 services">
+        {more.map((s) => <ServiceCard service={s} />)}
+      </div>
+      <h2 class="next">Ways to work together</h2>
+      <p class="prose">Start with the smallest step that answers your question. You can stop after any of them.</p>
+      <dl class="models">
+        {engagementModels.map((m) => <div><dt>{m.name}</dt><dd>{m.text}</dd></div>)}
+      </dl>
+      <h2 class="next">Inquire for pricing</h2>
+      <div class="prose">
+        <p>Pricing depends on the size of the problem, so we agree on the scope and the cost in writing before any work begins. Tell us what is getting in the way and what you would like to be different.</p>
+        <p><a class="btn btn--primary" href="/contact/">Inquire for pricing</a></p>
+        <p>Please don't send passwords, confidential documents or personal information.</p>
+      </div>
     </div>
   </section>
 </Base>
 <style>
-  .services { margin-top: var(--s6); }
+  .services { margin-top: var(--s5); }
   .next { margin-top: var(--s7); font-size: 1.5rem; }
+  .models { display: grid; gap: var(--s4); margin-top: var(--s4); max-width: 44rem; }
+  .models dt { font-weight: 700; }
+  .models dd { margin: 0; }
 </style>
