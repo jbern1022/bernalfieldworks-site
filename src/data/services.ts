@@ -7,16 +7,8 @@ export interface Service {
   lead: boolean;
 }
 
-// Owner-approved six-line catalog (2026-12-19). `lead` marks the three lines the page opens with.
+// Six service lines (catalog approved 2026-12-19). 2026-12-30: projects lead, and IT is offered as a setup project.
 export const services: Service[] = [
-  {
-    name: 'IT Services & Operations',
-    problem: 'Technology problems keep interrupting the work, and nobody clearly owns them.',
-    help: 'Scheduled support, setting up new staff and devices, cloud and email administration, maintenance, and checks that backups work.',
-    outcomes: ['A clear list of what you have and who looks after it', 'Regular maintenance with a plain-language summary', 'Documentation you keep'],
-    startWith: 'An inventory and support review',
-    lead: true,
-  },
   {
     name: 'Project & Program Delivery',
     problem: 'You have an important project and no one with the time to run it.',
@@ -31,6 +23,14 @@ export const services: Service[] = [
     help: 'An independent look at what is really blocking the work, then a reset plan. Recovery work is agreed separately.',
     outcomes: ['The causes, not only the symptoms', 'Options to continue, change scope, pause or stop', 'A short recovery plan with owners and dates'],
     startWith: 'A fixed-scope project review',
+    lead: true,
+  },
+  {
+    name: 'IT Department Setup',
+    problem: 'Your organization has outgrown informal IT, and nobody clearly owns it.',
+    help: 'We set up IT as a project with an end date: accounts and devices, a simple way to ask for help, written procedures, a budget, and training for the people who will run it.',
+    outcomes: ['A clear list of what you have and who looks after it', 'Procedures and a support process your team can use', 'A supervised handover to your own people'],
+    startWith: 'A short IT assessment',
     lead: true,
   },
   {
@@ -63,5 +63,5 @@ export const engagementModels = [
   { name: 'Assess', text: 'A fixed-scope review. You get findings, risks and prioritized recommendations.' },
   { name: 'Plan', text: 'Requirements, a roadmap, milestones and what "done" means.' },
   { name: 'Deliver', text: 'Hands-on work with agreed deliverables, testing and handover.' },
-  { name: 'Support', text: 'Scheduled help or part-time leadership, with hours, coverage and exclusions in writing.' },
+  { name: 'Support', text: 'Optional check-ins or part-time leadership after a project, with hours and limits in writing.' },
 ];
