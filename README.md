@@ -32,7 +32,7 @@ Git: `git revert <bad commit>` and push; never force-push main.
 3. Confirm every project stage, link and the About bio; remove or confirm all `needsReview` projects
 4. Verify Transparency funding disclosure and Privacy notice against real practices
 5. DNS cutover per the Notion checklist (mail records DNS-only, SES verified) — separately approved
-6. Status line stays "Independent venture founded by Joseph Bernal." until the LLC is effective and the wording is approved
+6. Status line changed to "Bernal Field Works LLC, a Florida limited liability company." once the LLC was effective on Sunbiz (Jan 1, 2027)
 
 ## License
 

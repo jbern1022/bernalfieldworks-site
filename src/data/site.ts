@@ -2,7 +2,7 @@
 export const site = {
   name: 'Bernal Field Works',
   mission: 'Turning complex systems into practical solutions.',
-  statusLine: 'Independent venture founded by Joseph Bernal.',
+  statusLine: 'Bernal Field Works LLC, a Florida limited liability company.',
   // Publish the address only after an inbound and outbound delivery test (launch gate).
   contactEmail: { user: 'hello', domain: 'bernalfieldworks.com' },
   contactVerified: true,
