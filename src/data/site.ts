@@ -9,7 +9,8 @@ export const site = {
   founderSite: 'https://josephbernal.com',
   // Public site. Set to true to bring back the preview banner and noindex.
   preview: false,
-  year: 2026,
+  year: 2027,
+  copyrightHolder: 'Bernal Field Works LLC',
 };
 
 export const nav = [
